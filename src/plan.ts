@@ -69,6 +69,8 @@ export function shardGates(gates: readonly GateInput[]): GateInput[][] {
 
 interface DatabaseStation {
   id: string;
+  /** The id from before database 1.0.5 renamed CHS gates to `chs/<code>`. */
+  legacy_id?: string;
   kind: string;
   latitude: number;
   longitude: number;
@@ -86,7 +88,11 @@ export async function acceptedStations(database: DatabaseModule) {
   return "loadStations" in database ? (await database.loadStations()).accepted : database.stations;
 }
 
-/** The curated CHS current gates the benchmark fits: every one in the database except those whose slack derives from a tide port. */
+/**
+ * The curated CHS current gates the benchmark fits: every one in the database except those whose
+ * slack derives from a tide port. A renamed gate keeps its former id, which the committed history
+ * and slackwater-database's station files both use.
+ */
 export function fittedGates(stations: readonly DatabaseStation[]): GateInput[] {
   return stations
     .filter(
@@ -95,7 +101,7 @@ export function fittedGates(stations: readonly DatabaseStation[]): GateInput[] {
         s.source.name === "Canadian Hydrographic Service" &&
         !s.current?.derived,
     )
-    .map((s) => ({ id: s.id, latitude: s.latitude, longitude: s.longitude }))
+    .map((s) => ({ id: s.legacy_id ?? s.id, latitude: s.latitude, longitude: s.longitude }))
     .sort((a, b) => a.id.localeCompare(b.id));
 }
 

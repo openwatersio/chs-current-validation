@@ -50,7 +50,7 @@ Rows from different recipe stamps or scorer versions never pool, so each pair ha
 ## Layout
 
 - `targets.json` lists the recipe stamps to score, each with an `openwatersio/slackwater` commit whose engine produces it. The first is the stamp the apps ship. Adding a target starts a new history for it.
-- `history/<stamp>/scorer-<version>/` holds one rows file and one gate-record file per grid point, `state.json` with the gates waiting for a backfill, `dispositions.json` from the newest release, and `releases.json` listing the releases made from it.
+- `history/<stamp>/scorer-<version>/` holds one rows file and one gate-record file per grid point, `state.json` with the gates waiting for a backfill, `dispositions.json` from the newest release, and `releases.json` listing the releases made from it. Gates are keyed by the id slackwater-database's station files list, which for a gate renamed to `chs/<code>` is its former id, the published database's `legacy_id`.
 - `src/` holds the planning, commit, derivation and release logic, tested in `test/`. `scripts/` holds the workflow's steps.
 - `scripts/plan.ts` also reads two knobs for trying a plan locally, which the workflow never sets: `ONLY_GATES`, a comma-separated list of the gate ids to plan alone, and `TODAY`, the `YYYY-MM-DD` date to plan as of. `BACKFILL` ids are checked against every fitted gate whatever `ONLY_GATES` lists.
 
