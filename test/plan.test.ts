@@ -204,4 +204,26 @@ describe("shardGates and fittedGates", () => {
       { id: "chs-b", latitude: 1, longitude: 2 },
     ]);
   });
+
+  test("keeps a renamed gate's former id, so its history continues", () => {
+    const fitted = fittedGates([
+      {
+        id: "chs/07527",
+        legacy_id: "chs-active-pass",
+        kind: "current",
+        latitude: 1,
+        longitude: 2,
+        source: { name: "Canadian Hydrographic Service" },
+      },
+    ]);
+    expect(fitted).toEqual([{ id: "chs-active-pass", latitude: 1, longitude: 2 }]);
+    const plan = planTarget({
+      ...base,
+      committed: range(-12, 1),
+      known: new Set(["chs-active-pass"]),
+      gates: fitted,
+    });
+    expect(plan.backfill).toEqual([]);
+    expect(plan.shards).toEqual([]);
+  });
 });
