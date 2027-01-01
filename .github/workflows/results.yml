@@ -56,7 +56,7 @@ jobs:
         with:
           ref: main
           persist-credentials: false
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version-file: mise.toml
           cache: npm
@@ -101,7 +101,7 @@ jobs:
           ref: ${{ matrix.engine }}
           path: engine
           persist-credentials: false
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version-file: engine/mise.toml
       - working-directory: engine
@@ -149,7 +149,7 @@ jobs:
       # Before any package code runs, so publish commits onto the main this job read.
       - id: base
         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version-file: mise.toml
           cache: npm
@@ -196,7 +196,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       # Node for this repository's scripts only: this job installs no packages.
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version-file: mise.toml
       - if: needs.record.outputs.history == 'true'
